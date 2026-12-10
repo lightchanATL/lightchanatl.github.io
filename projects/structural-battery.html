@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tubular Laminated Structural Composite Battery | Jaechan Pyo</title>
+  <style>
+    :root {
+      --navy: #003057;
+      --gold: #b3a369;
+      --blue: #0a66c2;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 48, 87, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    nav a:hover { color: var(--gold); }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      color: var(--navy);
+      margin: 0 0 10px;
+      font-size: 2.05rem;
+      line-height: 1.25;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    h2 {
+      color: var(--navy);
+      font-size: 1.4rem;
+      margin: 40px 0 16px;
+      padding-left: 12px;
+      border-left: 4px solid var(--gold);
+    }
+
+    /* Video Card */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 28px;
+    }
+    .video-card video {
+      width: 100%;
+      max-height: 480px;
+      display: block;
+      background: #0f172a;
+      object-fit: contain;
+    }
+    .video-embed {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #0f172a;
+    }
+    .video-embed iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .caption {
+      padding: 16px 20px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .caption strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    /* Feature Showcase (Image + Detailed Explanation) */
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .showcase-media {
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border-right: 1px solid var(--border);
+    }
+    .showcase-media img {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 380px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .showcase-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .step-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+    .showcase-body h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 1.18rem;
+    }
+    .showcase-body p {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .showcase-body ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+    .showcase-body li { margin-bottom: 6px; }
+
+    /* Info Box & Buttons */
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .box ul { margin: 8px 0 0; padding-left: 20px; font-size: 0.94rem; }
+    .box li { margin-bottom: 8px; }
+    .artifact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-linkedin { background: var(--blue); color: #fff; }
+
+    @media (max-width: 780px) {
+      .showcase-card { grid-template-columns: 1fr; }
+      .showcase-media { border-right: none; border-bottom: 1px solid var(--border); }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html">← Back to Portfolio</a>
+    <div style="display: flex; gap: 18px;">
+      <a href="tces.html">TCES (SrBr₂)</a>
+      <a href="assb.html">ASSB (a-Si)</a>
+      <a href="structural-battery.html" style="color: var(--gold);">Structural Battery</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <span class="badge">KARI & Hyundai Sponsored · KAIST · 2018 – 2021</span>
+    <h1>Tubular Laminated Structural Composite Battery</h1>
+    <p class="meta">
+      <strong>Focus:</strong> Multifunctional Load-Bearing Energy Storage · Autoclave Manufacturing · Four-Point Bending & Galvanostatic Testing
+    </p>
+
+    <!-- 1. VIDEO DEMONSTRATION -->
+    <h2>Multifunctional Structural Battery Demonstration</h2>
+    <div class="video-card">
+      <!-- Replace src below with your exact video folder and filename -->
+      <video controls muted loop playsinline poster="../assets/images/TLCB_up.jpg">
+        <source src="../assets/videos/structural_battery.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+      <!-- OPTIONAL: If using an Unlisted YouTube video instead of a local MP4, delete the <video> block above and uncomment below:
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+      </div>
+      -->
+      <div class="caption">
+        <strong>Electrical Operation to show its design</strong>
+        Experimental demonstration of the autoclave-cured tubular laminated structural composite battery operating as a functional lithium-ion cell.
+      </div>
+    </div>
+
+    <!-- 2. DESIGN & MICROSTRUCTURE -->
+    <h2>Design & Manufacturing</h2>
+
+    <!-- Image 1: design.jpg -->
+    <article class="showcase-card">
+      <div class="showcase-media">
+        <img src="../assets/images/struct/design.jpg" alt="Tubular laminated structural composite battery architecture and encapsulation design" />
+      </div>
+      <div class="showcase-body">
+        <span class="step-tag">01 · System Design</span>
+        <h3>Tubular Laminated Architecture & Autoclave Enclosure</h3>
+        <p>
+          Designed a tubular polymer-matrix composite structural battery that integrates lithium-ion cell layers directly inside a load-bearing laminate using autoclave processing.
+        </p>
+        <ul>
+          <li><strong>Multifunctional Load-Bearing Concept:</strong> The outer composite laminate carries structural loads while simultaneously enclosing the internal electrochemical cell.</li>
+          <li><strong>Autoclave Fabrication:</strong> Consolidated using polymer gas-permeability autoclave processing to maintain uniform internal layer contact without external metallic casings.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Image 2: SEM_filled.jpg -->
+    <article class="showcase-card">
+      <div class="showcase-media">
+        <img src="../assets/images/struct/SEM_filled.jpg" alt="Cross-sectional SEM image of resin-filled structural composite battery laminate" />
+      </div>
+      <div class="showcase-body">
+        <span class="step-tag">02 · Microstructure</span>
+        <h3>Cross-Sectional SEM Inspection</h3>
+        <p>
+          Microstructural imaging verifies consolidation quality across the cured composite shell and internal electrode–separator interfaces after autoclave processing.
+        </p>
+        <ul>
+          <li><strong>Resin Infiltration & Sealing:</strong> Confirms structural resin consolidation along the enclosing composite layers to support mechanical integrity.</li>
+          <li><strong>Layer Alignment:</strong> Demonstrates intact separation and contact across the laminated battery components after curing.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 3. MECHANICAL & ELECTRO-MECHANICAL VALIDATION -->
+    <h2>Structural Load Bearing & Electrochemical Performance</h2>
+
+    <!-- Image 3: fourpoint.jpg -->
+    <article class="showcase-card">
+      <div class="showcase-media">
+        <img src="../assets/images/struct/fourpoint.jpg" alt="Four-point bending test of tubular laminated structural composite battery" />
+      </div>
+      <div class="showcase-body">
+        <span class="step-tag">03 · Mechanical Characterization</span>
+        <h3>Four-Point Bending Structural Test</h3>
+        <p>
+          Evaluated the flexural load-bearing capability of the tubular laminated structural composite battery under four-point bending to apply a uniform bending moment across the gauge section.
+        </p>
+        <ul>
+          <li><strong>Structural Validation:</strong> Quantifies flexural stiffness and load-carrying response of the hybrid composite–battery tube.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Image 4: underloading_cell.jpg -->
+    <article class="showcase-card">
+      <div class="showcase-media">
+        <img src="../assets/images/struct/underloading_cell.jpg" alt="Comparison of galvanostatic cell performance with and without applied mechanical force" />
+      </div>
+      <div class="showcase-body">
+        <span class="step-tag">04 · Electro-Mechanical Comparison</span>
+        <h3>Cell Performance Under Applied Mechanical Load</h3>
+        <p>
+          Directly compared electrochemical cell behavior under an externally applied mechanical force against the unloaded reference condition to validate simultaneous multifunctional operation.
+        </p>
+        <ul>
+          <li><strong>Force-Applied vs. Unloaded Comparison:</strong> Assesses voltage profile stability and capacity retention while the structural battery actively sustains mechanical loading.</li>
+          <li><strong>Operational Reliability:</strong> Confirms that mechanical stress carried by the tubular composite enclosure does not cause internal shorting or sudden electrochemical degradation.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Image 5: cyclic_cell.jpg -->
+    <article class="showcase-card">
+      <div class="showcase-media">
+        <img src="../assets/images/struct/cyclic_cell.jpg" alt="Galvanostatic cyclic charge-discharge performance of the structural composite battery" />
+      </div>
+      <div class="showcase-body">
+        <span class="step-tag">05 · Galvanostatic Cycling</span>
+        <h3>Cyclic Charge/Discharge Performance</h3>
+        <p>
+          Performed galvanostatic charge/discharge testing to characterize capacity, Coulombic efficiency, and cyclic stability of the enclosed structural battery system.
+        </p>
+        <ul>
+          <li><strong>Cyclic Stability:</strong> Tracks reversible charge/discharge behavior over repeated cycles to verify long-term sealing and electrode durability.</li>
+          <li><strong>C-Rate Response:</strong> Evaluates electrochemical performance across changing C-rates using woven carbon fabric current collectors.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 4. PUBLICATIONS & PATENTS -->
+    <h2>Publications, Patents & Contact</h2>
+    <div class="box">
+      <p style="margin-top: 0;">
+        Sponsored by the <strong>Korea Aerospace Research Institute (KARI)</strong> and <strong>Hyundai Motor Company</strong> for multifunctional aircraft/spacecraft structures and bipolar multilayered EV designs.
+      </p>
+      <ul>
+        <li><strong>Journal Paper (1st Author):</strong> J. Pyo, H.-W. Park, J.-S. Choi, S.-S. Kumar, C.-G. Kim*, <em>“Tubular Laminated Structural Composite Battery,”</em> Composites Science and Technology, Vol. 208, 108646 (2021).</li>
+        <li><strong>Companion Paper:</strong> H.-W. Park, M. Jang, J.-S. Choi, J. Pyo, C.-G. Kim*, <em>“Characteristics of Woven Carbon Fabric Current Collector Electrodes for Structural Battery,”</em> Composite Structures, Vol. 256, 112999 (2021).</li>
+        <li><strong>Patents:</strong> Korean Patent Applications No. 10-2020-0104577 & No. 10-2020-0054334.</li>
+      </ul>
+      <div class="artifact-row">
+        <a class="btn btn-primary" href="https://doi.org/10.1016/j.compscitech.2021.108646" target="_blank" rel="noopener">
+          Read Paper (CST 2021)
+        </a>
+        <a class="btn btn-primary" href="https://doi.org/10.1016/j.compstruct.2020.112999" target="_blank" rel="noopener">
+          Companion Paper (CS 2021)
+        </a>
+        <a class="btn btn-linkedin" href="https://www.linkedin.com/in/jaechanpyo123" target="_blank" rel="noopener">
+          Discuss on LinkedIn
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>

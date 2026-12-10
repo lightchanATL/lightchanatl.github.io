@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SrBr₂ Thermochemical Energy Storage | Jaechan Pyo</title>
+  <style>
+    :root {
+      --navy: #003057;
+      --gold: #b3a369;
+      --blue: #0a66c2;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 48, 87, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    nav a:hover { color: var(--gold); }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      color: var(--navy);
+      margin: 0 0 10px;
+      font-size: 2.05rem;
+      line-height: 1.25;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    h2 {
+      color: var(--navy);
+      font-size: 1.4rem;
+      margin: 40px 0 16px;
+      padding-left: 12px;
+      border-left: 4px solid var(--gold);
+    }
+
+    /* Highlight Grid */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .highlight-card.accent {
+      border-top-color: var(--gold);
+    }
+    .highlight-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.08rem;
+    }
+    .highlight-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .highlight-card li { margin-bottom: 6px; }
+
+    /* Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .video-card video {
+      width: 100%;
+      max-height: 360px;
+      display: block;
+      background: #0f172a;
+      object-fit: contain;
+    }
+    .caption {
+      padding: 16px 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .caption strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    /* Feature Showcase (Image + Detailed Explanation) */
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .showcase-media {
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border-right: 1px solid var(--border);
+    }
+    .showcase-media img {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 380px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .showcase-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .step-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+    .showcase-body h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 1.18rem;
+    }
+    .showcase-body p {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .showcase-body ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+    .showcase-body li { margin-bottom: 6px; }
+
+    /* Info Box & Buttons */
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .box ul { margin: 8px 0 0; padding-left: 20px; font-size: 0.94rem; }
+    .box li { margin-bottom: 8px; }
+    .artifact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-outline { border: 1px solid #cbd5e1; color: var(--navy); background: #fff; }
+    .btn-linkedin { background: var(--blue); color: #fff; }
+
+    @media (max-width: 780px) {
+      .showcase-card { grid-template-columns: 1fr; }
+      .showcase-media { border-right: none; border-bottom: 1px solid var(--border); }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html">← Back to Portfolio</a>
+    <div style="display: flex; gap: 18px;">
+      <a href="tces.html" style="color: var(--gold);">TCES (SrBr<sub>2</sub>)</a>
+      <a href="assb.html">ASSB (a-Si)</a>
+      <a href="structural-battery.html">Structural Battery</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <span class="badge">DoE Sponsored · Georgia Tech · 2024 – Present</span>
+    <h1>Mechanics-Driven Evolution of Effective Thermal Conductivity in Salt-Hydrate TCES Materials</h1>
+    <p class="meta">
+      <strong>Tools:</strong> COMSOL Multiphysics (RVE &amp; Chemo-Thermo-Mechanics) · MATLAB (Image-Based Crack Quantification)
+    </p>
+
+    <!-- RESEARCH OVERVIEW & CORE CONTRIBUTIONS -->
+    <h2>Research Scope &amp; Core Contributions</h2>
+    <div class="highlight-grid">
+      <div class="highlight-card">
+        <h3>Coupled Multiphysics RVE Framework</h3>
+        <ul>
+          <li>Developed a continuum-based Representative Volume Element (RVE) framework in <strong>COMSOL Multiphysics</strong> for SrBr<sub>2</sub> salt-hydrate thermochemical energy storage (TCES) materials.</li>
+          <li>Coupled reaction-induced mechanical deformation, boundary-condition constraints and its initial specific density directly to macroscale heat-transfer pathways.</li>
+          <li>Linked evolving particle-matrix microstructures and void architectures to changes in effective thermal conductivity (<em>k</em><sub>eff</sub>).</li>
+        </ul>
+      </div>
+      <div class="highlight-card accent">
+        <h3>Damage-Informed <em>k</em><sub>eff</sub> Prediction &amp; Validation</h3>
+        <ul>
+          <li>Incorporated micro-crack initiation and growth under hygrothermal cycling from literature.</li>
+          <li>Built <strong>MATLAB-based image processing and crack quantification tools</strong> to extract crack density from experimental characterization and correlate it with thermal transport degradation.</li>
+          <li>Established microstructure-informed material design guidelines for maintaining heat-transfer performance in salt-hydrate reactors.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 1. SIMULATION VIDEOS -->
+    <h2>Simulation Videos</h2>
+    <div class="video-grid">
+      <div class="video-card">
+        <!-- Change ../assets/videos/ to ../videos/ if your videos folder is in the repo root -->
+        <video controls muted loop playsinline poster="../assets/images/TCES/RVE_initial_keff.png">
+          <source src="../assets/videos/RVE_video.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="caption">
+          <strong>RVE Coupled Deformation &amp; Heat Transfer Evolution</strong>
+          Time-dependent COMSOL simulation showing how reaction-driven deformation and microstructural rearrangement alter heat conduction pathways across the salt-hydrate RVE.
+        </div>
+      </div>
+
+      <div class="video-card">
+        <video controls muted loop playsinline poster="../assets/images/TCES/crack_density.png">
+          <source src="../assets/videos/Crackdensity_cycle.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="caption">
+          <strong>Cyclic Crack Density Growth &amp; Thermal Degradation</strong>
+          Progression of intermedium degradadtion and crack density accumulation across thermochemical cycles, illustrating progressive disruption of effective thermal conductivity and other mechanical properties.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. FOUR TECHNICAL RESULTS -->
+    <h2>RVE Modeling &amp; Parametric Findings</h2>
+
+    <!-- Image 1: RVE_initial_keff.png -->
+    <article class="showcase-card">
+      <div class="showcase-media">
+        <img src="../assets/images/TCES/RVE_initial_keff.png" alt="Initial RVE microstructure setup and baseline effective thermal conductivity calculation" />
+      </div>
+      <div class="showcase-body">
+        <span class="step-tag">01 · Baseline RVE Framework</span>
+        <h3>Initial Microstructure &amp; Baseline <em>k</em><sub>eff</sub> Homogenization</h3>
+        <p>
+          Constructed a representative volume element (RVE) of the SrBr<sub>2</sub> hexa-hydrates composite to compute baseline effective thermal conductivity with varying initial pore size, stacking loads.
+        </p>
+        <ul>
+          <li><strong>Thermal–Mechanical Coupling:</strong> Establishes the reference heat-flux distribution across intact solid phases before hydration/dehydration volumetric strains occur.</li>
+          <li><strong>Boundary Condition Sensitivity:</strong> Evaluates how mechanical confinement or internal pore size govern its effective thermal conductivity for given sets of RVE.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Image 2: keff_particle.png -->
+    <article class="showcase-card">
+      <div class="showcase-media">
+        <img src="../assets/images/TCES/keff_particle.png" alt="Effect of salt-hydrate particle microstructure on effective thermal conductivity" />
+      </div>
+      <div class="showcase-body">
+        <span class="step-tag">02 · Solid Phase &amp; Particle Contribution</span>
+        <h3>Particle-Scale Mechanics &amp; Conductive Pathways</h3>
+        <p>
+          Evaluated how salt-hydrate particle geometry, volume fraction, and contact evolution govern solid-to-solid heat conduction pathways inside the RVE.
+        </p>
+        <ul>
+          <li><strong>Microstructure-Informed Design:</strong> Isolates the contribution of particle connectivity and inter-particle contact area to overall <em>k</em><sub>eff</sub>.</li>
+          <li><strong>Reaction Deformation Impact:</strong> Captures how volumetric expansion and contraction modify particle contacts and redistribute local heat flux.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Image 3: keff_void.png -->
+    <article class="showcase-card">
+      <div class="showcase-media">
+        <img src="../assets/images/TCES/keff_void.png" alt="Effect of void fraction and pore evolution on effective thermal conductivity" />
+      </div>
+      <div class="showcase-body">
+        <span class="step-tag">03 · Porosity &amp; Void Evolution</span>
+        <h3>Impact of Voids &amp; Porosity on Effective Thermal Conductivity</h3>
+        <p>
+          Quantified the role of internal voids and evolving porosity—essential with dehydration induced deforation and internal stress evolution along different boundary conditions.
+        </p>
+        <ul>
+          <li><strong>Microscopic heat transfer:</strong> Characterizes how increasing void space impedes thermal conduction pathways while accommodating different geometric boundary condtitions.</li>
+          <li><strong>Characterization of effective thermal conductivity change:</strong> Demonstrates contribution for loss of effective thermal conductivity due to chemcial reaction, and reaction induced mechanical shares.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Image 4: crack_density.png -->
+    <article class="showcase-card">
+      <div class="showcase-media">
+        <img src="../assets/images/TCES/crack_density.png" alt="Crack density based prediction of effective thermal conductivity degradation" />
+      </div>
+      <div class="showcase-body">
+        <span class="step-tag">04 · Fracture-Driven Degradation</span>
+        <h3>Crack-Density-Based Prediction of <em>k</em><sub>eff</sub></h3>
+        <p>
+          Connected classical damaged medium theory with MATLAB image-based crack quantification into a predictive relationship linking cyclic crack density to effective thermal conductivity loss.
+        </p>
+        <ul>
+          <li><strong>Mechanics-to-Thermal Bridge:</strong> Shows how mechanically induced micro-cracks act as localized thermal barriers that steadily reduce <em>k</em><sub>eff</sub> over repeated cycles.</li>
+          <li><strong>Predictive Modeling Tool:</strong> Enables rapid estimation of degraded thermal conductivity from measurable microstructural crack density without re-running full-field fracture simulations or in-situ thermal characterizaiton experiments.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 3. PUBLICATIONS & CONTACT -->
+    <h2>Publications, Conference &amp; Contact</h2>
+    <div class="box">
+      <p style="margin-top: 0;">
+        Sponsored by the <strong>U.S. Department of Energy (DoE)</strong> at the Georgia Institute of Technology.
+      </p>
+      <ul>
+        <li><strong>Journal Paper (1st Author):</strong> <strong>Jaechan Pyo</strong>, S. B. Kaudur, C. V. Di Leo*, <em>“Mechanics-Driven Evolution of Effective Thermal Conductivity in Salt-Hydrate Thermochemical Energy Storage Materials,”</em> International Journal of Heat and Mass Transfer, Vol. 271, 129505 (Dec. 2026).</li>
+        <li><strong>Collaborative Paper:</strong> M. R. Morrell, S. B. Kaudur, J. Shin, S. Flagg, I. Goyal, <strong>Jaechan Pyo</strong>, E. Barbosa, S. Bharti, C. V. Di Leo, M. T. McDowell, A. K. Menon, <em>“Pathways to High-Performance Salt Hydrate Thermochemical Energy Storage Materials and Systems,”</em> ACS Energy Letters, Vol. 11, 1021–1034 (2026).</li>
+        <li><strong>Conference Presentation:</strong> <strong>Jaechan Pyo</strong>, S. B. Kaudur, C. V. Di Leo*, <em>“Microstructure evolution of thermochemical composites and its internal stress effect on effective heat conductivity,”</em> SES 2025.</li>
+      </ul>
+      <div class="artifact-row">
+        <a class="btn btn-primary" href="https://doi.org/10.1016/j.ijheatmasstransfer.2026.129505" target="_blank" rel="noopener">
+          IJHMT Paper (ScienceDirect)
+        </a>
+        <a class="btn btn-primary" href="https://doi.org/10.1021/acsenergylett.5c03249" target="_blank" rel="noopener">
+          ACS Energy Letters (2026)
+        </a>
+        <a class="btn btn-linkedin" href="https://www.linkedin.com/in/jaechanpyo123" target="_blank" rel="noopener">
+          Discuss on LinkedIn
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
